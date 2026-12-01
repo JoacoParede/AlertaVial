@@ -10,6 +10,7 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.location.Address;
 import android.location.Geocoder;
+import android.location.Location;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -20,21 +21,33 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.alertavial.adapter.AlertaAdapter;
 import com.example.alertavial.model.AlertaVial;
 import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationCallback;
+import com.google.android.gms.location.LocationRequest;
+import com.google.android.gms.location.LocationResult;
 import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.location.Priority;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
 
 import org.osmdroid.config.Configuration;
-import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
+import org.osmdroid.tileprovider.tilesource.XYTileSource;
 import org.osmdroid.util.GeoPoint;
+import org.osmdroid.util.MapTileIndex;
+import org.osmdroid.views.CustomZoomButtonsController;
 import org.osmdroid.views.MapView;
 import org.osmdroid.views.overlay.Marker;
 
@@ -56,9 +69,11 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
 
     private FirebaseFirestore db;
     private FusedLocationProviderClient fusedLocationClient;
+    private LocationCallback locationCallback;
     private double latActual = -33.5922;
     private double lonActual = -70.6996;
     private String comunaActual = "San Bernardo";
+    private boolean primerCentradoGPS = true;
 
     private SensorManager sensorManager;
     private Sensor acelerometro;
@@ -70,8 +85,24 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Configuration.getInstance().setUserAgentValue(getPackageName());
+
+        Context ctx = getApplicationContext();
+        Configuration.getInstance().load(ctx, ctx.getSharedPreferences("osmdroid", Context.MODE_PRIVATE));
+        Configuration.getInstance().setUserAgentValue("AlertaVialChile/1.0");
+
         setContentView(R.layout.activity_main);
+
+        WindowInsetsControllerCompat insetsController =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        if (insetsController != null) {
+            insetsController.setAppearanceLightStatusBars(true);
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.rootMain), (v, windowInsets) -> {
+            Insets insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
 
         db = FirebaseFirestore.getInstance();
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
@@ -86,10 +117,25 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         Button btnSalir = findViewById(R.id.btnCerrarSesion);
         Button btnNuevaAlerta = findViewById(R.id.btnNuevaAlerta);
         Button btnBorradores = findViewById(R.id.btnBorradoresOffline);
+        FloatingActionButton fabMiUbicacion = findViewById(R.id.fabMiUbicacion);
 
-        mapView.setTileSource(TileSourceFactory.MAPNIK);
+        XYTileSource esriStreetMap = new XYTileSource(
+                "EsriWorldStreetMap",
+                0, 19, 256, "",
+                new String[]{"https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/"}
+        ) {
+            @Override
+            public String getTileURLString(final long pMapTileIndex) {
+                return getBaseUrl()
+                        + MapTileIndex.getZoom(pMapTileIndex) + "/"
+                        + MapTileIndex.getY(pMapTileIndex) + "/"
+                        + MapTileIndex.getX(pMapTileIndex);
+            }
+        };
+        mapView.setTileSource(esriStreetMap);
         mapView.setMultiTouchControls(true);
-        mapView.getController().setZoom(15.5);
+        mapView.getZoomController().setVisibility(CustomZoomButtonsController.Visibility.SHOW_AND_FADEOUT);
+        mapView.getController().setZoom(16.5);
         mapView.getController().setCenter(new GeoPoint(latActual, lonActual));
 
         rvAlertas.setLayoutManager(new LinearLayoutManager(this));
@@ -105,11 +151,29 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             acelerometro = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
         }
 
+        locationCallback = new LocationCallback() {
+            @Override
+            public void onLocationResult(@NonNull LocationResult locationResult) {
+                Location loc = locationResult.getLastLocation();
+                if (loc != null) {
+                    actualizarUbicacionEnMapa(loc.getLatitude(), loc.getLongitude(), primerCentradoGPS);
+                    primerCentradoGPS = false;
+                }
+            }
+        };
+
+        fabMiUbicacion.setOnClickListener(v -> {
+            primerCentradoGPS = true;
+            mapView.getController().setZoom(17.0);
+            mapView.getController().animateTo(new GeoPoint(latActual, lonActual));
+            forzarLecturaGPS();
+            Toast.makeText(this, "Centrando en tu ubicación actual...", Toast.LENGTH_SHORT).show();
+        });
+
         btnNuevaAlerta.setOnClickListener(v -> abrirCrearReporte());
 
-        btnBorradores.setOnClickListener(v -> {
-            startActivity(new Intent(MainActivity.this, BorradoresSQLiteActivity.class));
-        });
+        btnBorradores.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, BorradoresSQLiteActivity.class)));
 
         btnSalir.setOnClickListener(v -> {
             FirebaseAuth.getInstance().signOut();
@@ -117,8 +181,48 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
             finish();
         });
 
-        solicitarUbicacionGPS();
+        iniciarGPSAltaPrecision();
         escucharAlertasFirestore();
+    }
+
+    private void actualizarUbicacionEnMapa(double nuevaLat, double nuevaLon, boolean centrarCamara) {
+        latActual = nuevaLat;
+        lonActual = nuevaLon;
+        obtenerComunaEnSegundoPlano(latActual, lonActual);
+        redibujarMarcadoresMapa();
+        if (centrarCamara) {
+            mapView.getController().setZoom(17.0);
+            mapView.getController().animateTo(new GeoPoint(latActual, lonActual));
+        }
+    }
+
+    private void iniciarGPSAltaPrecision() {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this,
+                    new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION},
+                    REQ_LOCATION);
+            return;
+        }
+
+        forzarLecturaGPS();
+
+        LocationRequest request = new LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 4000)
+                .setMinUpdateIntervalMillis(2000)
+                .build();
+        fusedLocationClient.requestLocationUpdates(request, locationCallback, Looper.getMainLooper());
+    }
+
+    private void forzarLecturaGPS() {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        fusedLocationClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
+                .addOnSuccessListener(location -> {
+                    if (location != null) {
+                        actualizarUbicacionEnMapa(location.getLatitude(), location.getLongitude(), true);
+                        primerCentradoGPS = false;
+                    }
+                });
     }
 
     private void abrirCrearReporte() {
@@ -129,29 +233,9 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         startActivity(intent);
     }
 
-    private void solicitarUbicacionGPS() {
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this,
-                    new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION},
-                    REQ_LOCATION);
-            return;
-        }
-        fusedLocationClient.getLastLocation().addOnSuccessListener(location -> {
-            if (location != null) {
-                latActual = location.getLatitude();
-                lonActual = location.getLongitude();
-                GeoPoint puntoUsuario = new GeoPoint(latActual, lonActual);
-                mapView.getController().animateTo(puntoUsuario);
-                obtenerComunaEnSegundoPlano(latActual, lonActual);
-            } else {
-                tvZonaActual.setText("Zona: " + comunaActual + " (GPS por defecto)");
-            }
-        });
-    }
-
     private void obtenerComunaEnSegundoPlano(double lat, double lon) {
         executor.execute(() -> {
-            String nombreComuna = "Santiago";
+            String nombreComuna = comunaActual;
             try {
                 Geocoder geocoder = new Geocoder(MainActivity.this, Locale.getDefault());
                 List<Address> direcciones = geocoder.getFromLocation(lat, lon, 1);
@@ -180,14 +264,6 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
                     if (error != null || snapshots == null) return;
 
                     listaAlertas.clear();
-                    mapView.getOverlays().clear();
-
-                    Marker markerYo = new Marker(mapView);
-                    markerYo.setPosition(new GeoPoint(latActual, lonActual));
-                    markerYo.setTitle("Tu ubicación actual (" + comunaActual + ")");
-                    markerYo.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
-                    mapView.getOverlays().add(markerYo);
-
                     int total = 0, notificadas = 0, reparadas = 0;
 
                     for (DocumentSnapshot doc : snapshots.getDocuments()) {
@@ -201,16 +277,6 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
                             } else {
                                 notificadas++;
                             }
-
-                            Marker pinAlerta = new Marker(mapView);
-                            pinAlerta.setPosition(new GeoPoint(a.getLatitud(), a.getLongitud()));
-                            pinAlerta.setTitle(a.getTitulo() + " [" + a.getCategoria() + "]");
-                            pinAlerta.setSnippet("Estado: " + a.getEstadoMunicipal());
-                            pinAlerta.setOnMarkerClickListener((marker, map) -> {
-                                marker.showInfoWindow();
-                                return true;
-                            });
-                            mapView.getOverlays().add(pinAlerta);
                         }
                     }
 
@@ -218,8 +284,32 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
                     tvCountNotificadas.setText(String.valueOf(notificadas));
                     tvCountReparadas.setText(String.valueOf(reparadas));
                     adapter.notifyDataSetChanged();
-                    mapView.invalidate();
+                    redibujarMarcadoresMapa();
                 });
+    }
+
+    private void redibujarMarcadoresMapa() {
+        mapView.getOverlays().clear();
+
+        Marker markerYo = new Marker(mapView);
+        markerYo.setPosition(new GeoPoint(latActual, lonActual));
+        markerYo.setTitle("Tu ubicación actual (" + comunaActual + ")");
+        markerYo.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
+        mapView.getOverlays().add(markerYo);
+
+        for (AlertaVial a : listaAlertas) {
+            Marker pinAlerta = new Marker(mapView);
+            pinAlerta.setPosition(new GeoPoint(a.getLatitud(), a.getLongitud()));
+            pinAlerta.setTitle(a.getTitulo() + " [" + a.getCategoria() + "]");
+            pinAlerta.setSnippet("Estado: " + a.getEstadoMunicipal());
+            pinAlerta.setOnMarkerClickListener((marker, map) -> {
+                marker.showInfoWindow();
+                return true;
+            });
+            mapView.getOverlays().add(pinAlerta);
+        }
+
+        mapView.invalidate();
     }
 
     @Override
@@ -250,6 +340,7 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         if (sensorManager != null && acelerometro != null) {
             sensorManager.registerListener(this, acelerometro, SensorManager.SENSOR_DELAY_UI);
         }
+        iniciarGPSAltaPrecision();
     }
 
     @Override
@@ -259,13 +350,17 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         if (sensorManager != null) {
             sensorManager.unregisterListener(this);
         }
+        if (fusedLocationClient != null && locationCallback != null) {
+            fusedLocationClient.removeLocationUpdates(locationCallback);
+        }
     }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == REQ_LOCATION && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            solicitarUbicacionGPS();
+            primerCentradoGPS = true;
+            iniciarGPSAltaPrecision();
         }
     }
 }

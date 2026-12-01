@@ -1,180 +1,290 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F7FA"
-    android:padding="16dp">
+    android:background="#F1F5F9"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Nueva Alerta de Infraestructura"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="#0D47A1" />
-
-        <TextView
-            android:id="@+id/tvCoordsReporte"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Ubicación GPS: Cargando..."
-            android:textSize="12sp"
-            android:textColor="#555555"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="12dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Categoría del problema estructural:"
-            android:textStyle="bold" />
-
-        <Spinner
-            android:id="@+id/spCategoria"
-            android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginBottom="10dp" />
-
-        <EditText
-            android:id="@+id/etTituloReporte"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Título breve (ej. Acera hundida frente a #450)"
-            android:inputType="textCapSentences"
-            android:layout_marginBottom="10dp" />
-
-        <EditText
-            android:id="@+id/etDescripcionReporte"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Describe el daño y referencia exacta de la calle..."
-            android:minLines="3"
-            android:gravity="top"
-            android:inputType="textMultiLine"
-            android:layout_marginBottom="10dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Nivel de urgencia / peligro vial:"
-            android:textStyle="bold" />
-
-        <RatingBar
-            android:id="@+id/rbUrgencia"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:numStars="5"
-            android:stepSize="1.0"
-            android:rating="3.0"
-            android:layout_marginBottom="10dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Modalidad de publicación:"
-            android:textStyle="bold" />
-
-        <RadioGroup
-            android:id="@+id/rgTipoPublicacion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="8dp">
-
-            <RadioButton
-                android:id="@+id/rbConFoto"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Con Fotografía"
-                android:checked="true"
-                android:layout_marginEnd="16dp" />
-
-            <RadioButton
-                android:id="@+id/rbSoloTexto"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Solo Texto en Mapa" />
-        </RadioGroup>
+        android:orientation="vertical"
+        android:padding="16dp">
 
         <LinearLayout
-            android:id="@+id/layoutBotonesFoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:background="@drawable/bg_header_gradiente"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nuevo Reporte Vial"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF" />
+
+            <TextView
+                android:id="@+id/tvCoordsReporte"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ubicación GPS: Cargando..."
+                android:textSize="12sp"
+                android:textColor="#DBEAFE"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="3dp"
+            app:cardBackgroundColor="#FFFFFF"
+            android:layout_marginBottom="14dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:padding="16dp">
 
-                <Button
-                    android:id="@+id/btnTomarFoto"
-                    android:layout_width="0dp"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Cámara"
-                    android:layout_marginEnd="4dp" />
+                    android:text="Categoría del problema estructural"
+                    android:textColor="#0F172A"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:layout_marginBottom="6dp" />
 
-                <Button
-                    android:id="@+id/btnElegirGaleria"
-                    android:layout_width="0dp"
+                <Spinner
+                    android:id="@+id/spCategoria"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_input_moderno"
+                    android:paddingHorizontal="8dp"
+                    android:layout_marginBottom="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Galería"
-                    android:layout_marginStart="4dp" />
+                    android:text="Título del reporte"
+                    android:textColor="#0F172A"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:layout_marginBottom="6dp" />
+
+                <EditText
+                    android:id="@+id/etTituloReporte"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="Ej. Acera hundida frente a #450"
+                    android:textColor="#0F172A"
+                    android:textColorHint="#64748B"
+                    android:textSize="14sp"
+                    android:paddingHorizontal="14dp"
+                    android:background="@drawable/bg_input_moderno"
+                    android:inputType="textCapSentences"
+                    android:layout_marginBottom="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Descripción y referencia"
+                    android:textColor="#0F172A"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:layout_marginBottom="6dp" />
+
+                <EditText
+                    android:id="@+id/etDescripcionReporte"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Describe el daño y referencia exacta de la calle..."
+                    android:textColor="#0F172A"
+                    android:textColorHint="#64748B"
+                    android:textSize="14sp"
+                    android:padding="14dp"
+                    android:background="@drawable/bg_input_moderno"
+                    android:minLines="3"
+                    android:gravity="top"
+                    android:inputType="textMultiLine"
+                    android:layout_marginBottom="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nivel de urgencia / peligro vial"
+                    android:textColor="#0F172A"
+                    android:textStyle="bold"
+                    android:textSize="13sp" />
+
+                <RatingBar
+                    android:id="@+id/rbUrgencia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:numStars="5"
+                    android:stepSize="1.0"
+                    android:rating="3.0"
+                    android:progressTint="#F59E0B"
+                    android:layout_marginTop="4dp" />
             </LinearLayout>
+        </androidx.cardview.widget.CardView>
 
-            <ImageView
-                android:id="@+id/ivPreviewFoto"
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="3dp"
+            app:cardBackgroundColor="#FFFFFF"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="180dp"
-                android:scaleType="centerCrop"
-                android:background="#E0E0E0"
-                android:src="@android:drawable/ic_menu_camera"
-                android:layout_marginVertical="8dp" />
-        </LinearLayout>
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-        <CheckBox
-            android:id="@+id/cbNotificarMuni"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Notificar alerta directamente a la Municipalidad de la zona"
-            android:checked="true" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Modalidad de publicación"
+                    android:textColor="#0F172A"
+                    android:textStyle="bold"
+                    android:textSize="13sp" />
 
-        <CheckBox
-            android:id="@+id/cbGuardarOffline"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Guardar copia como respaldo offline (SQLite)"
-            android:layout_marginBottom="12dp" />
+                <RadioGroup
+                    android:id="@+id/rgTipoPublicacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginVertical="6dp">
+
+                    <RadioButton
+                        android:id="@+id/rbConFoto"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Con Fotografía"
+                        android:textColor="#0F172A"
+                        android:checked="true"
+                        android:layout_marginEnd="16dp" />
+
+                    <RadioButton
+                        android:id="@+id/rbSoloTexto"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Solo Texto en Mapa"
+                        android:textColor="#0F172A" />
+                </RadioGroup>
+
+                <LinearLayout
+                    android:id="@+id/layoutBotonesFoto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnTomarFoto"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:text="Cámara"
+                            android:textAllCaps="false"
+                            android:backgroundTint="#1D4ED8"
+                            android:textColor="#FFFFFF"
+                            app:cornerRadius="10dp"
+                            android:layout_marginEnd="6dp" />
+
+                        <Button
+                            android:id="@+id/btnElegirGaleria"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:text="Galería"
+                            android:textAllCaps="false"
+                            android:textColor="#1D4ED8"
+                            app:strokeColor="#CBD5E1"
+                            app:cornerRadius="10dp"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_marginStart="6dp" />
+                    </LinearLayout>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="0dp"
+                        android:layout_marginVertical="10dp">
+
+                        <ImageView
+                            android:id="@+id/ivPreviewFoto"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:background="#E2E8F0"
+                            android:src="@android:drawable/ic_menu_camera" />
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+
+                <CheckBox
+                    android:id="@+id/cbNotificarMuni"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Notificar alerta directamente a la Municipalidad"
+                    android:textColor="#0F172A"
+                    android:checked="true" />
+
+                <CheckBox
+                    android:id="@+id/cbGuardarOffline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Guardar copia como respaldo offline (SQLite)"
+                    android:textColor="#0F172A" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
 
         <ProgressBar
             android:id="@+id/pbGuardarReporte"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:visibility="gone" />
+            android:visibility="gone"
+            android:layout_marginBottom="8dp" />
 
         <Button
             android:id="@+id/btnPublicarAlerta"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="52dp"
             android:text="Publicar Alerta en Mapa"
-            android:backgroundTint="#D32F2F"
-            android:textColor="#FFFFFF" />
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            android:backgroundTint="#DC2626"
+            android:textColor="#FFFFFF"
+            app:cornerRadius="12dp" />
 
         <Button
             android:id="@+id/btnSoloGuardarLocal"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Sin Internet: Guardar Solo en Borradores SQLite"
+            android:layout_height="48dp"
+            android:text="Sin Internet: Guardar en Borradores SQLite"
+            android:textAllCaps="false"
+            android:textColor="#0F172A"
+            app:strokeColor="#CBD5E1"
+            app:cornerRadius="12dp"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-            android:layout_marginTop="6dp" />
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp" />
 
     </LinearLayout>
 </ScrollView>
