@@ -4,7 +4,7 @@
     android:id="@+id/rootMain"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F1F5F9">
+    android:background="#F8FAFC">
 
     <LinearLayout
         android:id="@+id/topBarMain"
@@ -13,7 +13,7 @@
         android:background="@drawable/bg_header_gradiente"
         android:paddingHorizontal="16dp"
         android:paddingTop="14dp"
-        android:paddingBottom="16dp"
+        android:paddingBottom="18dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         app:layout_constraintTop_toTopOf="parent"
@@ -27,20 +27,30 @@
             android:orientation="vertical">
 
             <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MONITOREO EN VIVO"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"
+                android:textColor="#93C5FD" />
+
+            <TextView
                 android:id="@+id/tvZonaActual"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Zona: Detectando GPS..."
                 android:textColor="#FFFFFF"
                 android:textStyle="bold"
-                android:textSize="16sp" />
+                android:textSize="17sp"
+                android:layout_marginTop="1dp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Agita el teléfono para reporte rápido"
-                android:textColor="#BFDBFE"
-                android:textSize="12sp"
+                android:text="Agita el celular para abrir reporte rápido"
+                android:textColor="#DBEAFE"
+                android:textSize="11sp"
                 android:layout_marginTop="2dp" />
         </LinearLayout>
 
@@ -50,10 +60,13 @@
             android:layout_height="38dp"
             android:text="Salir"
             android:textAllCaps="false"
+            android:textStyle="bold"
             android:textSize="12sp"
-            android:backgroundTint="#1E293B"
+            android:backgroundTint="#26FFFFFF"
             android:textColor="#FFFFFF"
-            app:cornerRadius="10dp" />
+            app:strokeColor="#4DFFFFFF"
+            app:strokeWidth="1dp"
+            app:cornerRadius="12dp" />
     </LinearLayout>
 
     <androidx.cardview.widget.CardView
@@ -63,8 +76,8 @@
         android:layout_marginHorizontal="12dp"
         android:layout_marginTop="10dp"
         android:layout_marginBottom="10dp"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="4dp"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="5dp"
         app:layout_constraintTop_toBottomOf="@id/topBarMain"
         app:layout_constraintBottom_toTopOf="@id/cardMetricas"
         app:layout_constraintStart_toStartOf="parent"
@@ -82,10 +95,10 @@
             android:layout_gravity="bottom|end"
             android:layout_margin="14dp"
             android:contentDescription="Centrar en mi ubicación"
-            android:src="@android:drawable/ic_menu_mylocation"
+            android:src="@drawable/ic_gps_mira"
             app:fabSize="mini"
             app:backgroundTint="#FFFFFF"
-            app:tint="#1D4ED8"
+            app:tint="#2563EB"
             app:elevation="6dp" />
     </androidx.cardview.widget.CardView>
 
@@ -95,10 +108,10 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="12dp"
         android:layout_marginBottom="6dp"
-        app:cardCornerRadius="14dp"
-        app:cardElevation="2dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="3dp"
         app:cardBackgroundColor="#FFFFFF"
-        app:layout_constraintBottom_toTopOf="@id/rvAlertas"
+        app:layout_constraintBottom_toTopOf="@id/tvHeaderLista"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -107,12 +120,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:stretchColumns="*"
-            android:paddingVertical="8dp">
+            android:paddingVertical="10dp">
 
             <TableRow>
                 <TextView
                     android:gravity="center"
-                    android:text="TOTAL ALERTAS"
+                    android:text="TOTAL REPORTES"
                     android:textSize="10sp"
                     android:textStyle="bold"
                     android:textColor="#64748B" />
@@ -136,30 +149,43 @@
                     android:gravity="center"
                     android:text="0"
                     android:textStyle="bold"
-                    android:textSize="17sp"
-                    android:textColor="#1D4ED8" />
+                    android:textSize="18sp"
+                    android:textColor="#2563EB" />
                 <TextView
                     android:id="@+id/tvCountNotificadas"
                     android:gravity="center"
                     android:text="0"
                     android:textStyle="bold"
-                    android:textSize="17sp"
+                    android:textSize="18sp"
                     android:textColor="#DC2626" />
                 <TextView
                     android:id="@+id/tvCountReparadas"
                     android:gravity="center"
                     android:text="0"
                     android:textStyle="bold"
-                    android:textSize="17sp"
+                    android:textSize="18sp"
                     android:textColor="#059669" />
             </TableRow>
         </TableLayout>
     </androidx.cardview.widget.CardView>
 
+    <TextView
+        android:id="@+id/tvHeaderLista"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Alertas recientes en el sector"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textColor="#475569"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="4dp"
+        app:layout_constraintBottom_toTopOf="@id/rvAlertas"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvAlertas"
         android:layout_width="0dp"
-        android:layout_height="135dp"
+        android:layout_height="130dp"
         android:layout_marginBottom="4dp"
         android:paddingHorizontal="4dp"
         android:clipToPadding="false"
@@ -173,7 +199,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="10dp"
-        android:elevation="8dp"
+        android:elevation="10dp"
         android:background="#FFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -182,30 +208,35 @@
         <Button
             android:id="@+id/btnBorradoresOffline"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="50dp"
             android:layout_weight="1"
-            android:text="Borradores SQLite"
+            android:text="Offline (SQLite)"
             android:textAllCaps="false"
+            android:textStyle="bold"
             android:textSize="13sp"
             android:textColor="#0F172A"
             app:strokeColor="#CBD5E1"
-            app:cornerRadius="12dp"
+            app:strokeWidth="1.5dp"
+            app:cornerRadius="14dp"
             android:layout_marginEnd="6dp"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
 
         <Button
             android:id="@+id/btnNuevaAlerta"
             android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1.15"
-            android:text="+ Reportar Problema"
+            android:layout_height="50dp"
+            android:layout_weight="1.2"
+            android:text="Reportar Alerta"
             android:textAllCaps="false"
             android:textStyle="bold"
             android:textSize="13sp"
+            app:icon="@drawable/ic_pin_alerta"
+            app:iconTint="#FFFFFF"
+            app:iconGravity="textStart"
             android:layout_marginStart="6dp"
             android:backgroundTint="#DC2626"
             android:textColor="#FFFFFF"
-            app:cornerRadius="12dp" />
+            app:cornerRadius="14dp" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

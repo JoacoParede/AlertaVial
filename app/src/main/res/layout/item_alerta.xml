@@ -5,8 +5,8 @@
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="8dp"
     android:layout_marginVertical="5dp"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="2dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="3dp"
     app:cardBackgroundColor="#FFFFFF">
 
     <LinearLayout
@@ -17,9 +17,9 @@
         android:gravity="center_vertical">
 
         <androidx.cardview.widget.CardView
-            android:layout_width="68dp"
-            android:layout_height="68dp"
-            app:cardCornerRadius="12dp"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            app:cardCornerRadius="14dp"
             app:cardElevation="0dp">
 
             <ImageView
@@ -27,7 +27,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="centerCrop"
-                android:src="@android:drawable/ic_menu_report_image"
+                android:src="@drawable/ic_pin_alerta"
                 android:background="#E2E8F0" />
         </androidx.cardview.widget.CardView>
 

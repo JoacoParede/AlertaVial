@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F1F5F9"
+    android:background="#F8FAFC"
     android:fitsSystemWindows="true">
 
     <LinearLayout
@@ -11,21 +11,33 @@
         android:layout_height="wrap_content"
         android:background="@drawable/bg_header_gradiente"
         android:orientation="vertical"
-        android:padding="16dp"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="22dp"
         android:layout_marginBottom="10dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Borradores Offline (SQLite)"
-            android:textSize="20sp"
+            android:text="BASE DE DATOS LOCAL"
+            android:textSize="10sp"
             android:textStyle="bold"
-            android:textColor="#FFFFFF" />
+            android:letterSpacing="0.08"
+            android:textColor="#93C5FD" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Toca un borrador para sincronizarlo, editarlo o eliminarlo"
+            android:text="Borradores Offline"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Toca una tarjeta para sincronizar, editar o eliminar"
             android:textSize="12sp"
             android:textColor="#DBEAFE"
             android:layout_marginTop="4dp" />

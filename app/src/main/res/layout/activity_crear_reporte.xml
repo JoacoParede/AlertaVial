@@ -3,31 +3,42 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F1F5F9"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true">
+    android:background="#F8FAFC"
+    android:fitsSystemWindows="true"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:orientation="vertical">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_header_gradiente"
             android:orientation="vertical"
-            android:padding="16dp"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="22dp"
             android:layout_marginBottom="14dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nuevo Reporte Vial"
-                android:textSize="20sp"
+                android:text="REPORTE GEORREFERENCIADO"
+                android:textSize="10sp"
                 android:textStyle="bold"
-                android:textColor="#FFFFFF" />
+                android:letterSpacing="0.08"
+                android:textColor="#93C5FD" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nueva Alerta Vial"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_marginTop="2dp" />
 
             <TextView
                 android:id="@+id/tvCoordsReporte"
@@ -35,15 +46,19 @@
                 android:layout_height="wrap_content"
                 android:text="Ubicación GPS: Cargando..."
                 android:textSize="12sp"
-                android:textColor="#DBEAFE"
-                android:layout_marginTop="4dp" />
+                android:textColor="#E0F2FE"
+                android:background="@drawable/bg_pill_header"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="4dp"
+                android:layout_marginTop="8dp" />
         </LinearLayout>
 
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="3dp"
+            android:layout_marginHorizontal="14dp"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="4dp"
             app:cardBackgroundColor="#FFFFFF"
             android:layout_marginBottom="14dp">
 
@@ -51,15 +66,24 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="18dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Categoría del problema estructural"
-                    android:textColor="#0F172A"
+                    android:text="1. Detalles del Problema"
+                    android:textColor="#1E3A8A"
                     android:textStyle="bold"
-                    android:textSize="13sp"
+                    android:textSize="15sp"
+                    android:layout_marginBottom="12dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Categoría de infraestructura"
+                    android:textColor="#334155"
+                    android:textStyle="bold"
+                    android:textSize="12sp"
                     android:layout_marginBottom="6dp" />
 
                 <Spinner
@@ -73,10 +97,10 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Título del reporte"
-                    android:textColor="#0F172A"
+                    android:text="Título breve"
+                    android:textColor="#334155"
                     android:textStyle="bold"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:layout_marginBottom="6dp" />
 
                 <EditText
@@ -85,7 +109,7 @@
                     android:layout_height="48dp"
                     android:hint="Ej. Acera hundida frente a #450"
                     android:textColor="#0F172A"
-                    android:textColorHint="#64748B"
+                    android:textColorHint="#94A3B8"
                     android:textSize="14sp"
                     android:paddingHorizontal="14dp"
                     android:background="@drawable/bg_input_moderno"
@@ -95,19 +119,19 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Descripción y referencia"
-                    android:textColor="#0F172A"
+                    android:text="Descripción y referencia exacta"
+                    android:textColor="#334155"
                     android:textStyle="bold"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:layout_marginBottom="6dp" />
 
                 <EditText
                     android:id="@+id/etDescripcionReporte"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Describe el daño y referencia exacta de la calle..."
+                    android:hint="Describe el daño y referencia de la calle..."
                     android:textColor="#0F172A"
-                    android:textColorHint="#64748B"
+                    android:textColorHint="#94A3B8"
                     android:textSize="14sp"
                     android:padding="14dp"
                     android:background="@drawable/bg_input_moderno"
@@ -119,10 +143,10 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nivel de urgencia / peligro vial"
-                    android:textColor="#0F172A"
+                    android:text="Nivel de urgencia / riesgo peatonal"
+                    android:textColor="#334155"
                     android:textStyle="bold"
-                    android:textSize="13sp" />
+                    android:textSize="12sp" />
 
                 <RatingBar
                     android:id="@+id/rbUrgencia"
@@ -139,8 +163,9 @@
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="3dp"
+            android:layout_marginHorizontal="14dp"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="4dp"
             app:cardBackgroundColor="#FFFFFF"
             android:layout_marginBottom="16dp">
 
@@ -148,22 +173,23 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="18dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Modalidad de publicación"
-                    android:textColor="#0F172A"
+                    android:text="2. Evidencia y Despacho Municipal"
+                    android:textColor="#1E3A8A"
                     android:textStyle="bold"
-                    android:textSize="13sp" />
+                    android:textSize="15sp"
+                    android:layout_marginBottom="8dp" />
 
                 <RadioGroup
                     android:id="@+id/rgTipoPublicacion"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:layout_marginVertical="6dp">
+                    android:layout_marginBottom="8dp">
 
                     <RadioButton
                         android:id="@+id/rbConFoto"
@@ -196,33 +222,40 @@
                         <Button
                             android:id="@+id/btnTomarFoto"
                             android:layout_width="0dp"
-                            android:layout_height="44dp"
+                            android:layout_height="46dp"
                             android:layout_weight="1"
                             android:text="Cámara"
                             android:textAllCaps="false"
-                            android:backgroundTint="#1D4ED8"
+                            android:textStyle="bold"
+                            app:icon="@drawable/ic_camara_moderna"
+                            app:iconTint="#FFFFFF"
+                            android:backgroundTint="#2563EB"
                             android:textColor="#FFFFFF"
-                            app:cornerRadius="10dp"
+                            app:cornerRadius="12dp"
                             android:layout_marginEnd="6dp" />
 
                         <Button
                             android:id="@+id/btnElegirGaleria"
                             android:layout_width="0dp"
-                            android:layout_height="44dp"
+                            android:layout_height="46dp"
                             android:layout_weight="1"
                             android:text="Galería"
                             android:textAllCaps="false"
-                            android:textColor="#1D4ED8"
+                            android:textStyle="bold"
+                            app:icon="@drawable/ic_galeria_moderna"
+                            app:iconTint="#2563EB"
+                            android:textColor="#2563EB"
                             app:strokeColor="#CBD5E1"
-                            app:cornerRadius="10dp"
+                            app:strokeWidth="1.5dp"
+                            app:cornerRadius="12dp"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                             android:layout_marginStart="6dp" />
                     </LinearLayout>
 
                     <androidx.cardview.widget.CardView
                         android:layout_width="match_parent"
-                        android:layout_height="180dp"
-                        app:cardCornerRadius="12dp"
+                        android:layout_height="185dp"
+                        app:cardCornerRadius="14dp"
                         app:cardElevation="0dp"
                         android:layout_marginVertical="10dp">
 
@@ -232,7 +265,7 @@
                             android:layout_height="match_parent"
                             android:scaleType="centerCrop"
                             android:background="#E2E8F0"
-                            android:src="@android:drawable/ic_menu_camera" />
+                            android:src="@drawable/ic_camara_moderna" />
                     </androidx.cardview.widget.CardView>
                 </LinearLayout>
 
@@ -264,27 +297,33 @@
         <Button
             android:id="@+id/btnPublicarAlerta"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="14dp"
             android:text="Publicar Alerta en Mapa"
             android:textAllCaps="false"
             android:textStyle="bold"
             android:textSize="15sp"
+            app:icon="@drawable/ic_pin_alerta"
+            app:iconTint="#FFFFFF"
+            app:iconGravity="textStart"
             android:backgroundTint="#DC2626"
             android:textColor="#FFFFFF"
-            app:cornerRadius="12dp" />
+            app:cornerRadius="14dp" />
 
         <Button
             android:id="@+id/btnSoloGuardarLocal"
             android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:layout_marginHorizontal="14dp"
             android:text="Sin Internet: Guardar en Borradores SQLite"
             android:textAllCaps="false"
-            android:textColor="#0F172A"
+            android:textColor="#334155"
             app:strokeColor="#CBD5E1"
-            app:cornerRadius="12dp"
+            app:strokeWidth="1.5dp"
+            app:cornerRadius="14dp"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_marginTop="8dp"
-            android:layout_marginBottom="16dp" />
+            android:layout_marginBottom="20dp" />
 
     </LinearLayout>
 </ScrollView>
