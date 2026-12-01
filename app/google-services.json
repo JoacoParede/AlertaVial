@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "926943979592",
+    "project_id": "alertavial-st",
+    "storage_bucket": "alertavial-st.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:926943979592:android:dd6ee33923d9d32cca107d",
+        "android_client_info": {
+          "package_name": "com.example.alertavial"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLBKoeT-S5cP-TPaSPIfGO1PuRETENg1Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
